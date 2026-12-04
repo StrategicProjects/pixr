@@ -13,7 +13,10 @@ Authors@R: c(
     person("Diogo", "Bezerra", email = "diogo.bezerra@ufpe.br", role = "aut",
            comment = c(ORCID = "0000-0002-1216-8674")),
     person("Júlia", "Nascimento Barreto", email = "juliabarreto@gd.seplag.pe.gov.br", role = "aut",
-           comment = c(ORCID = "0009-0004-2851-7770")))
+           comment = c(ORCID = "0009-0004-2851-7770")),
+    person("Hortênsia", "Nunes Braz de Oliveira",
+           email = "hortensia.nunes@condepefidem.pe.gov.br", role = "aut",
+           comment = c(ORCID = "0009-0002-3638-7211")))
 Description: Provides a 'tidyverse'-style interface to the Brazilian Central Bank (<https://www.bcb.gov.br>) 'PIX' Open Data 'API' <https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/aplicacao#!/recursos>. 
     Retrieve statistics on 'PIX' keys, transactions by municipality, and monthly 
     transaction summaries. All functions return 'tibbles' and support 'OData' 
