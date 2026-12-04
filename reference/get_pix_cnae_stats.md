@@ -142,7 +142,7 @@ cnae <- get_pix_cnae_stats(database = "202506")
 #> ── Fetching PIX Statistics by Receiver CNAE and Size ──
 #> 
 #> ℹ URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/CnaePorteRecebedor(Database=@Database)?$format=json&@Database='202506'
-#> ✔ Retrieved 25055 records
+#> ✔ Retrieved 28320 records
 
 # Only MEI receivers, ordered by value
 mei <- get_pix_cnae_stats(

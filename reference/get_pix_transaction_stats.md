@@ -154,7 +154,7 @@ stats <- get_pix_transaction_stats(database = "202509")
 #> ── Fetching PIX Transaction Statistics ──
 #> 
 #> ℹ URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/EstatisticasTransacoesPix(Database=@Database)?$format=json&@Database='202509'
-#> ✔ Retrieved 190395 records
+#> ✔ Retrieved 217164 records
 
 # Filter by transaction nature
 p2p <- get_pix_transaction_stats(
@@ -165,7 +165,7 @@ p2p <- get_pix_transaction_stats(
 #> ── Fetching PIX Transaction Statistics ──
 #> 
 #> ℹ URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/EstatisticasTransacoesPix(Database=@Database)?$format=json&@Database='202509'&$filter=NATUREZA%20eq%20'P2P'
-#> ✔ Retrieved 120272 records
+#> ✔ Retrieved 136560 records
 
 # Filter by region and order by value
 sudeste <- get_pix_transaction_stats(
@@ -189,5 +189,5 @@ filtered <- get_pix_transaction_stats(
 #> ── Fetching PIX Transaction Statistics ──
 #> 
 #> ℹ URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/EstatisticasTransacoesPix(Database=@Database)?$format=json&@Database='202509'&$filter=NATUREZA%20eq%20'P2P'%20and%20PAG_REGIAO%20eq%20'NORDESTE'
-#> ✔ Retrieved 21172 records
+#> ✔ Retrieved 24032 records
 ```

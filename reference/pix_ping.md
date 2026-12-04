@@ -38,29 +38,29 @@ results <- pix_ping()
 #> ── Testing BCB PIX API Endpoints ──
 #> 
 #> ℹ Testing ChavesPix...
-#> ✔ ChavesPix: "OK" (0.2s)
+#> ✔ ChavesPix: "OK" (2.94s)
 #> ℹ Testing TransacoesPixPorMunicipio...
-#> ✔ TransacoesPixPorMunicipio: "OK" (0.2s)
+#> ✔ TransacoesPixPorMunicipio: "OK" (1.83s)
 #> ℹ Testing EstatisticasTransacoesPix...
-#> ✔ EstatisticasTransacoesPix: "OK" (0.2s)
+#> ✔ EstatisticasTransacoesPix: "OK" (35.05s)
 #> ℹ Testing EstatisticasFraudesPix...
-#> ✔ EstatisticasFraudesPix: "OK" (0.29s)
+#> ✔ EstatisticasFraudesPix: "OK" (2.16s)
 #> ℹ Testing CnaePorteRecebedor...
-#> ✔ CnaePorteRecebedor: "OK" (2.86s)
+#> ✔ CnaePorteRecebedor: "OK" (2.72s)
 #> ℹ Testing PixUsuariosCadastradosDICT...
-#> ✔ PixUsuariosCadastradosDICT: "OK" (1.72s)
+#> ✔ PixUsuariosCadastradosDICT: "OK" (2.6s)
 #> ────────────────────────────────────────────────────────────────────────────────
-#> ℹ Total time: 5.47s
+#> ℹ Total time: 47.3s
 #> ℹ Success: 6/6 endpoints
 print(results)
 #> # A tibble: 6 × 3
 #>   endpoint                   status time_seconds
 #>   <chr>                      <chr>         <dbl>
-#> 1 ChavesPix                  OK            0.203
-#> 2 TransacoesPixPorMunicipio  OK            0.202
-#> 3 EstatisticasTransacoesPix  OK            0.204
-#> 4 EstatisticasFraudesPix     OK            0.286
-#> 5 CnaePorteRecebedor         OK            2.86 
-#> 6 PixUsuariosCadastradosDICT OK            1.72 
+#> 1 ChavesPix                  OK             2.94
+#> 2 TransacoesPixPorMunicipio  OK             1.83
+#> 3 EstatisticasTransacoesPix  OK            35.0 
+#> 4 EstatisticasFraudesPix     OK             2.16
+#> 5 CnaePorteRecebedor         OK             2.72
+#> 6 PixUsuariosCadastradosDICT OK             2.60
  # \dontrun{}
 ```

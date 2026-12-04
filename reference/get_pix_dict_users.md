@@ -81,7 +81,7 @@ users <- get_pix_dict_users()
 #> ── Fetching PIX Users Registered in DICT ──
 #> 
 #> ℹ URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/PixUsuariosCadastradosDICT?$format=json
-#> ✔ Retrieved 71 records
+#> ✔ Retrieved 73 records
 
 # Most recent 12 months
 recent <- get_pix_dict_users(
