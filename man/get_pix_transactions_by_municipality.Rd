@@ -11,7 +11,8 @@ get_pix_transactions_by_municipality(
   top = NULL,
   skip = NULL,
   orderby = NULL,
-  verbose = TRUE
+  verbose = TRUE,
+  single_month = TRUE
 )
 }
 \arguments{
@@ -36,6 +37,12 @@ columns. See "Available Columns" section.}
 \code{"Column"} for ascending or \code{"Column desc"} for descending order.}
 
 \item{verbose}{Logical; if TRUE (default), prints progress messages.}
+
+\item{single_month}{Logical; if TRUE (default), returns only the month
+given in \code{database}. The API itself treats \code{database} as a lower bound
+and returns that month and every later one; set to FALSE to get that
+whole range in a single request. Ignored when \code{filter} already refers
+to \code{AnoMes}.}
 }
 \value{
 A \link[tibble:tibble]{tibble::tibble} with PIX transaction data by municipality.

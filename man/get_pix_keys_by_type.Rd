@@ -8,8 +8,8 @@ get_pix_keys_by_type(date, verbose = TRUE)
 }
 \arguments{
 \item{date}{Character string in "YYYY-MM-DD" format specifying the reference
-date. This parameter is \strong{required}. The API returns data for the last
-day of the specified month.}
+date. This parameter is \strong{required}. Data is returned for the last day
+of the month containing it.}
 
 \item{verbose}{Logical; if TRUE (default), prints progress messages.}
 }

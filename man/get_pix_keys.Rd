@@ -11,13 +11,14 @@ get_pix_keys(
   top = NULL,
   skip = NULL,
   orderby = NULL,
-  verbose = TRUE
+  verbose = TRUE,
+  single_month = TRUE
 )
 }
 \arguments{
 \item{date}{Character string in "YYYY-MM-DD" format specifying the reference
-date. This parameter is \strong{required}. The API returns data for the last
-day of the specified month.}
+date. This parameter is \strong{required}. Data is returned for the last day
+of the month containing it.}
 
 \item{filter}{OData filter expression as a character string. Examples:
 \itemize{
@@ -37,6 +38,11 @@ columns. See "Available Columns" section.}
 \code{"Column"} for ascending or \code{"Column desc"} for descending order.}
 
 \item{verbose}{Logical; if TRUE (default), prints progress messages.}
+
+\item{single_month}{Logical; if TRUE (default), returns only the month
+containing \code{date}. Set to FALSE to get that month and every later one in
+a single request (the API's native behavior). Ignored when \code{filter}
+already refers to \code{Data}.}
 }
 \value{
 A \link[tibble:tibble]{tibble::tibble} with PIX keys data.
@@ -51,9 +57,11 @@ The BCB PIX API requires a \code{date} parameter specifying which date's
 data to retrieve. The data shows the number of PIX keys registered by each
 financial institution (participant).
 
-\strong{Note:} The API returns data for the last day of the month containing
-the specified date. For example, \code{date = "2025-12-01"} returns data for
-\code{2025-12-31}.
+\strong{Note:} The data is monthly and dated on the last day of each month. The
+API treats \code{date} as a lower bound and returns the month containing it and
+every later month. By default (\code{single_month = TRUE}) pixr keeps only the
+month containing \code{date}: for example, \code{date = "2025-12-01"} returns data
+for \code{2025-12-31}.
 }
 \section{Available Columns}{
 
@@ -64,6 +72,8 @@ the specified date. For example, \code{date = "2025-12-01"} returns data for
 \item{NaturezaUsuario}{User type: PF (Individual) or PJ (Legal Entity)}
 \item{TipoChave}{Key type: CPF, CNPJ, Celular, e-mail, or Aleatória}
 \item{qtdChaves}{Number of registered keys}
+\item{Segmento}{Segment of the participant (e.g., Cooperativa de
+Crédito, Instituição de Pagamento)}
 }
 }
 

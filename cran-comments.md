@@ -1,4 +1,4 @@
-# pixr 0.1.1
+# pixr 0.1.2
 
 ## R CMD check results
 
@@ -8,15 +8,14 @@
 
 This is a minor update to the package:
 
-* Added support for two endpoints introduced in the upstream API:
-  `get_pix_cnae_stats()` (CnaePorteRecebedor) and `get_pix_dict_users()`
-  (PixUsuariosCadastradosDICT).
-* Updated author metadata: added ORCID iDs for all authors.
-* Fixed the User-Agent string sent with API requests (it pointed to a
-  placeholder URL).
-* `top` and column name inputs are now validated with clear messages.
-* Added a unit test suite for the offline helpers (no tests hit the API).
-* NEWS.md is now included in the package build.
+* The data functions now return only the requested month by default. The
+  upstream API treats its date parameter as a lower bound and returns the
+  requested month and every later one, which made the summary helpers add
+  up several months. A new argument `single_month` (default `TRUE`)
+  controls this; `single_month = FALSE` restores the previous result.
+* `get_pix_keys()` accepts the new `Segmento` column added upstream.
+* Documentation and vignettes updated accordingly; new unit tests for the
+  period filter (no tests hit the API).
 
 ## URLs
 

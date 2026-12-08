@@ -1,3 +1,30 @@
+# pixr 0.1.2
+
+## Behavior change
+
+* `get_pix_keys()`, `get_pix_transaction_stats()`,
+  `get_pix_transactions_by_municipality()`, `get_pix_fraud_stats()`, and
+  `get_pix_cnae_stats()` now return only the requested month by default.
+  The BCB API treats the date parameter as a lower bound and returns the
+  requested month and every later one, so results used to mix several
+  months. The new argument `single_month` (default `TRUE`) adds the
+  matching `AnoMes eq` / `Data eq` filter; use `single_month = FALSE` to get
+  the previous behavior. A `filter` that already refers to `AnoMes` (or
+  `Data`, for keys) is left untouched.
+
+## Bug fixes
+
+* `get_pix_keys_summary()`, `get_pix_keys_by_type()`, and `get_pix_summary()`
+  no longer add up several months when the requested date is not the most
+  recent one.
+* `get_pix_transaction_stats_multi()` and `get_pix_fraud_stats_multi()` no
+  longer return duplicated rows for months covered by more than one request.
+
+## New features
+
+* `get_pix_keys()` accepts and documents the new `Segmento` column of the
+  `ChavesPix` endpoint (segment of the participant institution).
+
 # pixr 0.1.1
 
 ## New features

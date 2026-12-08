@@ -1,6 +1,6 @@
 Package: pixr
 Title: Access Brazilian Central Bank 'PIX' Open Data 'API'
-Version: 0.1.1
+Version: 0.1.2
 Authors@R: c(
     person("André", "Leite", email = "leite@castlab.org", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0002-4718-9766")),

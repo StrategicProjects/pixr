@@ -8,8 +8,8 @@ get_pix_keys_summary(date, n_top = 20, verbose = TRUE)
 }
 \arguments{
 \item{date}{Character string in "YYYY-MM-DD" format specifying the reference
-date. This parameter is \strong{required}. The API returns data for the last
-day of the specified month.}
+date. This parameter is \strong{required}. Data is returned for the last day
+of the month containing it.}
 
 \item{n_top}{Integer; number of top institutions to return. Default is 20.}
 

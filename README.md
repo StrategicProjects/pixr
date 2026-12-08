@@ -53,6 +53,11 @@ Each endpoint has a different parameter name and format:
 | `CnaePorteRecebedor` | `Database` | `YYYYMM` | `get_pix_cnae_stats()` |
 | `PixUsuariosCadastradosDICT` | (none) | - | `get_pix_dict_users()` |
 
+The API treats the date parameter as a **lower bound**: a raw request for
+`202509` returns that month and every later one. The `get_pix_*()` functions
+return only the requested month by default; pass `single_month = FALSE` to
+get the whole range in one request.
+
 ## Quick Start
 
 ```r

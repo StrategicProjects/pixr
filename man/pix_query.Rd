@@ -51,6 +51,12 @@ A \link[tibble:tibble]{tibble::tibble} with the raw API response data.
 Low-level function to fetch data from any PIX API endpoint with custom
 parameters.
 }
+\details{
+The query is sent as is. The API treats the date parameter of each
+endpoint as a lower bound and returns the requested month and every later
+one; add a filter such as \code{"AnoMes eq 202509"} to get a single month. The
+\verb{get_pix_*()} functions do this by default.
+}
 \examples{
 \dontrun{# It usually takes much longer than 5 seconds.
 # Custom query for keys

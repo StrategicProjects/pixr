@@ -10,13 +10,15 @@
 #' data to retrieve. The data shows the number of PIX keys registered by each
 #' financial institution (participant).
 #'
-#' **Note:** The API returns data for the last day of the month containing
-#' the specified date. For example, `date = "2025-12-01"` returns data for
-#' `2025-12-31`.
+#' **Note:** The data is monthly and dated on the last day of each month. The
+#' API treats `date` as a lower bound and returns the month containing it and
+#' every later month. By default (`single_month = TRUE`) pixr keeps only the
+#' month containing `date`: for example, `date = "2025-12-01"` returns data
+#' for `2025-12-31`.
 #'
 #' @param date Character string in "YYYY-MM-DD" format specifying the reference
-#'   date. This parameter is **required**. The API returns data for the last
-#'   day of the specified month.
+#'   date. This parameter is **required**. Data is returned for the last day
+#'   of the month containing it.
 #' @param filter OData filter expression as a character string. Examples:
 #'   - `"NaturezaUsuario eq 'PF'"` - Filter by user type (PF or PJ)
 #'   - `"TipoChave eq 'CPF'"` - Filter by key type
@@ -28,6 +30,10 @@
 #' @param orderby Character string specifying the column to sort by. Use
 #'   `"Column"` for ascending or `"Column desc"` for descending order.
 #' @param verbose Logical; if TRUE (default), prints progress messages.
+#' @param single_month Logical; if TRUE (default), returns only the month
+#'   containing `date`. Set to FALSE to get that month and every later one in
+#'   a single request (the API's native behavior). Ignored when `filter`
+#'   already refers to `Data`.
 #'
 #' @section Available Columns:
 #' \describe{
@@ -37,6 +43,8 @@
 #'   \item{NaturezaUsuario}{User type: PF (Individual) or PJ (Legal Entity)}
 #'   \item{TipoChave}{Key type: CPF, CNPJ, Celular, e-mail, or Aleatória}
 #'   \item{qtdChaves}{Number of registered keys}
+#'   \item{Segmento}{Segment of the participant (e.g., Cooperativa de
+#'     Crédito, Instituição de Pagamento)}
 #' }
 #'
 #' @return A [tibble::tibble] with PIX keys data.
@@ -68,7 +76,8 @@ get_pix_keys <- function(date,
                          top = NULL,
                          skip = NULL,
                          orderby = NULL,
-                         verbose = TRUE) {
+                         verbose = TRUE,
+                         single_month = TRUE) {
  
  # Validate required parameter
  if (missing(date) || is.null(date)) {
@@ -84,7 +93,8 @@ get_pix_keys <- function(date,
  
  # Valid columns for this endpoint
  valid_cols <- c(
-    "Data", "ISPB", "Nome", "NaturezaUsuario", "TipoChave", "qtdChaves"
+    "Data", "ISPB", "Nome", "NaturezaUsuario", "TipoChave", "qtdChaves",
+    "Segmento"
  )
  
  # Validate columns
@@ -92,6 +102,10 @@ get_pix_keys <- function(date,
  
  # Parse and validate date
  date <- parse_date_param(date)
+
+ # The API returns the month of `date` and all later months; keep only the
+ # month asked (rows are dated on the last day of the month)
+ filter <- add_period_filter(filter, "Data", month_end(date), single_month)
  
  # Create and perform request
  # Note: ChavesPix uses "Data" parameter (not "Database")
@@ -140,6 +154,25 @@ parse_date_param <- function(date) {
  }
  
  date
+}
+
+#' Last day of the month containing a date
+#'
+#' @param date Character string in YYYY-MM-DD format
+#' @return Character string in YYYY-MM-DD format
+#' @noRd
+month_end <- function(date) {
+ d <- as.Date(date, format = "%Y-%m-%d")
+ if (is.na(d)) {
+    cli::cli_abort(c(
+      "Invalid date",
+      "x" = "Got: {date}",
+      "i" = "Expected a valid calendar date in YYYY-MM-DD format"
+    ))
+ }
+ first <- as.Date(format(d, "%Y-%m-01"))
+ next_first <- seq(first, by = "month", length.out = 2)[2]
+ format(next_first - 1, "%Y-%m-%d")
 }
 
 #' Clean and transform PIX keys data

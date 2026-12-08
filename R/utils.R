@@ -70,7 +70,8 @@ pix_columns <- function(endpoint = c("keys", "municipality", "stats", "fraud",
       "Nome", "character", "Name of the PIX participant (financial institution)",
       "NaturezaUsuario", "character", "User type: PF (Individual) or PJ (Legal Entity)",
       "TipoChave", "character", "Key type: CPF, CNPJ, Celular, e-mail, or Aleat\u00f3ria",
-      "qtdChaves", "numeric", "Number of registered keys"
+      "qtdChaves", "numeric", "Number of registered keys",
+      "Segmento", "character", "Segment of the participant (financial institution type)"
     ),
     
     municipality = tibble::tribble(
@@ -414,6 +415,12 @@ pix_timeout <- function(seconds = NULL) {
 #' @description
 #' Low-level function to fetch data from any PIX API endpoint with custom
 #' parameters.
+#'
+#' @details
+#' The query is sent as is. The API treats the date parameter of each
+#' endpoint as a lower bound and returns the requested month and every later
+#' one; add a filter such as `"AnoMes eq 202509"` to get a single month. The
+#' `get_pix_*()` functions do this by default.
 #'
 #' @param endpoint Character string specifying the endpoint name.
 #' @param params Named list of endpoint parameters. Each endpoint requires

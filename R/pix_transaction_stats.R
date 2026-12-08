@@ -37,6 +37,11 @@
 #' @param orderby Character string specifying the column to sort by. Use
 #'   `"Column"` for ascending or `"Column desc"` for descending order.
 #' @param verbose Logical; if TRUE (default), prints progress messages.
+#' @param single_month Logical; if TRUE (default), returns only the month
+#'   given in `database`. The API itself treats `database` as a lower bound
+#'   and returns that month and every later one; set to FALSE to get that
+#'   whole range in a single request. Ignored when `filter` already refers
+#'   to `AnoMes`.
 #'
 #' @section Available Columns:
 #' \describe{
@@ -89,7 +94,8 @@ get_pix_transaction_stats <- function(database,
                                        top = NULL,
                                        skip = NULL,
                                        orderby = NULL,
-                                       verbose = TRUE) {
+                                       verbose = TRUE,
+                                      single_month = TRUE) {
   
   # Validate required parameter
   if (missing(database) || is.null(database)) {
@@ -115,6 +121,9 @@ get_pix_transaction_stats <- function(database,
   
   # Parse database parameter
   database <- parse_year_month(database)
+
+  # The API returns `database` and all later months; keep only the month asked
+  filter <- add_period_filter(filter, "AnoMes", database, single_month)
   
   # Create and perform request
   # Note: EstatisticasTransacoesPix uses "Database" parameter (lowercase b)

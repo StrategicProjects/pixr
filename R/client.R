@@ -243,6 +243,47 @@ parse_year_month <- function(year_month) {
   year_month
 }
 
+#' Restrict a query to a single reference period
+#'
+#' @description
+#' The BCB API treats the date parameter of every endpoint as a lower bound:
+#' it returns the requested month and all later ones. This adds an equality
+#' clause on the period column so that only the requested month comes back.
+#' A filter that already refers to the period column is left untouched.
+#'
+#' @param filter User-supplied OData filter (or NULL)
+#' @param column Name of the period column ("AnoMes" or "Data")
+#' @param value Period value, as it should appear in the OData expression
+#' @param single_month Logical; if FALSE the filter is returned unchanged
+#'
+#' @return The filter expression (character) or NULL
+#' @noRd
+add_period_filter <- function(filter, column, value, single_month = TRUE) {
+  if (!is.logical(single_month) || length(single_month) != 1 ||
+      is.na(single_month)) {
+    cli::cli_abort(c(
+      "Invalid {.arg single_month} value",
+      "i" = "Expected: TRUE or FALSE"
+    ))
+  }
+
+  if (!single_month) {
+    return(filter)
+  }
+
+  clause <- paste(column, "eq", value)
+
+  if (is.null(filter) || !nzchar(filter)) {
+    return(clause)
+  }
+
+  if (grepl(paste0("\\b", column, "\\b"), filter)) {
+    return(filter)
+  }
+
+  paste0("(", filter, ") and ", clause)
+}
+
 #' Validate and prepare columns for select
 #'
 #' @param columns Character vector of column names

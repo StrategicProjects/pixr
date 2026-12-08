@@ -88,6 +88,7 @@ cpf_keys <- get_pix_keys(
 | `NaturezaUsuario` | User type: PF (Individual) or PJ (Legal Entity) |
 | `TipoChave` | Key type: CPF, CNPJ, Celular, e-mail, or Aleatória |
 | `qtdChaves` | Number of registered keys |
+| `Segmento` | Segment of the participant (e.g., Cooperativa de Crédito) |
 
 ### 2. Transactions by Municipality (TransacoesPixPorMunicipio)
 
