@@ -31,9 +31,17 @@ author metadata: `../alepe`.
 
 - **All data is monthly** (DICT users series: one obs per month-end
   since 2020-11). No daily data in this API.
-- **Gotcha:** on `CnaePorteRecebedor` and the municipality endpoint,
-  `Database` selects the data *snapshot*, not the month — responses mix
-  several `AnoMes`. Filter with `AnoMes eq YYYYMM` for a single month.
+- **Gotcha (verified 2026-12-08):** on all five parameterized endpoints
+  the date parameter is a **lower bound** — the API returns that month
+  and every later one (`ChavesPix` rows are dated on the month’s last
+  day). Since 0.1.2 the `get_pix_*()` functions add `AnoMes eq` /
+  `Data eq` by default (`single_month = TRUE`, `add_period_filter()` in
+  `R/client.R`); a user filter that already names the period column is
+  sent untouched.
+  [`pix_query()`](https://strategicprojects.github.io/pixr/reference/pix_query.md)/[`pix_url()`](https://strategicprojects.github.io/pixr/reference/pix_url.md)
+  stay raw.
+- When diffing `$metadata`, compare the Property lists too, not only the
+  endpoints: `ChavesPix` gained `Segmento` without any version change.
 - To check for new endpoints, fetch the OData `$metadata` and diff
   EntityType/FunctionImport against
   [`pix_endpoints()`](https://strategicprojects.github.io/pixr/reference/pix_endpoints.md).
@@ -59,7 +67,7 @@ author metadata: `../alepe`.
 ``` r
 
 roxygen2::roxygenise()
-devtools::test()        # 87 offline tests; nothing hits the API
+devtools::test()        # 105 offline tests; nothing hits the API
 devtools::check()       # 0/0/0 expected
 devtools::build(path = ".")   # CRAN tarball
 devtools:::upload_cran(devtools::as.package("."), "pixr_X.Y.Z.tar.gz")

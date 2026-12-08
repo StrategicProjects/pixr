@@ -27,7 +27,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">pixr</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -107,12 +107,12 @@ returns the full monthly series. Use <code>orderby</code> and
 <span><span class="co">#&gt; # A tibble: 6 x 4</span></span>
 <span><span class="co">#&gt;   DataGraficosPix qtdUsuariosPessoaFisica qtdUsuariosPessoaJuridica qtdUsuariosCadastrad...</span></span>
 <span><span class="co">#&gt;   &lt;date&gt;                            &lt;dbl&gt;                     &lt;dbl&gt;                  &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 2026-09-30                    168245596                  18729138              186974734</span></span>
-<span><span class="co">#&gt; 2 2026-08-31                    167721822                  18557780              186279602</span></span>
-<span><span class="co">#&gt; 3 2026-07-31                    167141580                  18496255              185637835</span></span>
-<span><span class="co">#&gt; 4 2026-06-30                    166529238                  18338313              184867551</span></span>
-<span><span class="co">#&gt; 5 2026-05-31                    165981454                  18136372              184117826</span></span>
-<span><span class="co">#&gt; 6 2026-04-30                    165307979                  17911400              183219379</span></span></code></pre></div>
+<span><span class="co">#&gt; 1 2026-11-30                    169317331                  19045501              188362832</span></span>
+<span><span class="co">#&gt; 2 2026-10-31                    168816010                  18969680              187785690</span></span>
+<span><span class="co">#&gt; 3 2026-09-30                    168245596                  18729138              186974734</span></span>
+<span><span class="co">#&gt; 4 2026-08-31                    167721822                  18557780              186279602</span></span>
+<span><span class="co">#&gt; 5 2026-07-31                    167141580                  18496255              185637835</span></span>
+<span><span class="co">#&gt; 6 2026-06-30                    166529238                  18338313              184867551</span></span></code></pre></div>
 <p>The column <code>DataGraficosPix</code> is parsed as a
 <code>Date</code> (last day of each month), so the series is ready for
 time arithmetic and plotting:</p>
@@ -127,12 +127,12 @@ time arithmetic and plotting:</p>
 <span><span class="co">#&gt; # A tibble: 6 x 3</span></span>
 <span><span class="co">#&gt;   DataGraficosPix     total monthly_growth</span></span>
 <span><span class="co">#&gt;   &lt;date&gt;              &lt;dbl&gt;          &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 2026-04-30      183219379             NA</span></span>
-<span><span class="co">#&gt; 2 2026-05-31      184117826         898447</span></span>
-<span><span class="co">#&gt; 3 2026-06-30      184867551         749725</span></span>
-<span><span class="co">#&gt; 4 2026-07-31      185637835         770284</span></span>
-<span><span class="co">#&gt; 5 2026-08-31      186279602         641767</span></span>
-<span><span class="co">#&gt; 6 2026-09-30      186974734         695132</span></span></code></pre></div>
+<span><span class="co">#&gt; 1 2026-06-30      184867551             NA</span></span>
+<span><span class="co">#&gt; 2 2026-07-31      185637835         770284</span></span>
+<span><span class="co">#&gt; 3 2026-08-31      186279602         641767</span></span>
+<span><span class="co">#&gt; 4 2026-09-30      186974734         695132</span></span>
+<span><span class="co">#&gt; 5 2026-10-31      187785690         810956</span></span>
+<span><span class="co">#&gt; 6 2026-11-30      188362832         577142</span></span></code></pre></div>
 <p>Plotting the full series:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
@@ -158,19 +158,25 @@ microentrepreneur (MEI).</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/pix_columns.html">pix_columns</a></span><span class="op">(</span><span class="st">"cnae"</span><span class="op">)</span></span></code></pre></div>
 <div class="section level3">
-<h3 id="the-database-parameter-selects-a-snapshot-not-a-month">The <code>database</code> parameter selects a snapshot, not a
-month<a class="anchor" aria-label="anchor" href="#the-database-parameter-selects-a-snapshot-not-a-month"></a>
+<h3 id="the-database-parameter-is-a-lower-bound-in-the-api">The <code>database</code> parameter is a lower bound in the API<a class="anchor" aria-label="anchor" href="#the-database-parameter-is-a-lower-bound-in-the-api"></a>
 </h3>
-<p>As with <code><a href="../reference/get_pix_transactions_by_municipality.html">get_pix_transactions_by_municipality()</a></code>, the
-required <code>database</code> parameter selects the <strong>data
-snapshot</strong>, and the response can contain rows for several
-reference months (<code>AnoMes</code>). To analyze a single month, add
-an <code>AnoMes</code> filter:</p>
+<p>In the BCB API, the <code>Database</code> parameter is a
+<strong>lower bound</strong>: a raw request for <code>202506</code>
+returns that month and every later one. Since version 0.1.2, pixr
+returns only the requested month by default, by adding an
+<code>AnoMes eq 202506</code> filter for you. Use
+<code>single_month = FALSE</code> to get the whole range in one
+request:</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">cnae</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_pix_cnae_stats.html">get_pix_cnae_stats</a></span><span class="op">(</span></span>
-<span>  database <span class="op">=</span> <span class="st">"202506"</span>,</span>
-<span>  filter <span class="op">=</span> <span class="st">"AnoMes eq 202506"</span></span>
-<span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="co"># June 2025 only (default)</span></span>
+<span><span class="va">cnae</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_pix_cnae_stats.html">get_pix_cnae_stats</a></span><span class="op">(</span>database <span class="op">=</span> <span class="st">"202506"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># June 2025 and every later month</span></span>
+<span><span class="va">cnae_series</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_pix_cnae_stats.html">get_pix_cnae_stats</a></span><span class="op">(</span>database <span class="op">=</span> <span class="st">"202506"</span>, single_month <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+<p>Your own <code>filter</code> is combined with the month restriction,
+so the examples below need no <code>AnoMes</code> clause. A
+<code>filter</code> that already refers to <code>AnoMes</code> is sent
+as written.</p>
 </div>
 <div class="section level3">
 <h3 id="where-do-mei-receive-pix-payments">Where do MEI receive PIX payments?<a class="anchor" aria-label="anchor" href="#where-do-mei-receive-pix-payments"></a>
@@ -178,7 +184,7 @@ an <code>AnoMes</code> filter:</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mei</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_pix_cnae_stats.html">get_pix_cnae_stats</a></span><span class="op">(</span></span>
 <span>  database <span class="op">=</span> <span class="st">"202506"</span>,</span>
-<span>  filter <span class="op">=</span> <span class="st">"AnoMes eq 202506 and mei eq 'S'"</span></span>
+<span>  filter <span class="op">=</span> <span class="st">"mei eq 'S'"</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">mei</span> <span class="op">|&gt;</span></span>
@@ -205,7 +211,7 @@ an <code>AnoMes</code> filter:</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/get_pix_cnae_stats.html">get_pix_cnae_stats</a></span><span class="op">(</span></span>
 <span>  database <span class="op">=</span> <span class="st">"202506"</span>,</span>
-<span>  filter <span class="op">=</span> <span class="st">"AnoMes eq 202506 and tipopessoa eq 'PJ'"</span></span>
+<span>  filter <span class="op">=</span> <span class="st">"tipopessoa eq 'PJ'"</span></span>
 <span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="va">porte</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span></span>
@@ -234,13 +240,13 @@ signature of PIX as a retail payment method.</p>
 <code class="sourceCode R"><span><span class="co"># Only Pix Saque / Pix Troco (cash withdrawal) transactions</span></span>
 <span><span class="va">saque</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_pix_cnae_stats.html">get_pix_cnae_stats</a></span><span class="op">(</span></span>
 <span>  database <span class="op">=</span> <span class="st">"202506"</span>,</span>
-<span>  filter <span class="op">=</span> <span class="st">"AnoMes eq 202506 and finalidade ne 'Pix'"</span></span>
+<span>  filter <span class="op">=</span> <span class="st">"finalidade ne 'Pix'"</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Payments between accounts of the same person</span></span>
 <span><span class="va">mesma_titularidade</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_pix_cnae_stats.html">get_pix_cnae_stats</a></span><span class="op">(</span></span>
 <span>  database <span class="op">=</span> <span class="st">"202506"</span>,</span>
-<span>  filter <span class="op">=</span> <span class="st">"AnoMes eq 202506 and mesmatit eq 'S'"</span></span>
+<span>  filter <span class="op">=</span> <span class="st">"mesmatit eq 'S'"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 </div>
 </div>

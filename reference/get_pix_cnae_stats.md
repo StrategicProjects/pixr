@@ -14,7 +14,8 @@ get_pix_cnae_stats(
   top = NULL,
   skip = NULL,
   orderby = NULL,
-  verbose = TRUE
+  verbose = TRUE,
+  single_month = TRUE
 )
 ```
 
@@ -56,6 +57,14 @@ get_pix_cnae_stats(
 - verbose:
 
   Logical; if TRUE (default), prints progress messages.
+
+- single_month:
+
+  Logical; if TRUE (default), returns only the month given in
+  `database`. The API itself treats `database` as a lower bound and
+  returns that month and every later one; set to FALSE to get that whole
+  range in a single request. Ignored when `filter` already refers to
+  `AnoMes`.
 
 ## Value
 
@@ -141,8 +150,8 @@ cnae <- get_pix_cnae_stats(database = "202506")
 #> 
 #> ── Fetching PIX Statistics by Receiver CNAE and Size ──
 #> 
-#> ℹ URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/CnaePorteRecebedor(Database=@Database)?$format=json&@Database='202506'
-#> ✔ Retrieved 28320 records
+#> ℹ URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/CnaePorteRecebedor(Database=@Database)?$format=json&@Database='202506'&$filter=AnoMes%20eq%20202506
+#> ✔ Retrieved 1444 records
 
 # Only MEI receivers, ordered by value
 mei <- get_pix_cnae_stats(
@@ -154,6 +163,6 @@ mei <- get_pix_cnae_stats(
 #> 
 #> ── Fetching PIX Statistics by Receiver CNAE and Size ──
 #> 
-#> ℹ URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/CnaePorteRecebedor(Database=@Database)?$format=json&@Database='202506'&$filter=mei%20eq%20'S'&$orderby=vllanliq%20desc&$top=100
+#> ℹ URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/CnaePorteRecebedor(Database=@Database)?$format=json&@Database='202506'&$filter=(mei%20eq%20'S')%20and%20AnoMes%20eq%20202506&$orderby=vllanliq%20desc&$top=100
 #> ✔ Retrieved 100 records
 ```

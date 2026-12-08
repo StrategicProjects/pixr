@@ -1,5 +1,43 @@
 # Changelog
 
+## pixr 0.1.2
+
+### Behavior change
+
+- [`get_pix_keys()`](https://strategicprojects.github.io/pixr/reference/get_pix_keys.md),
+  [`get_pix_transaction_stats()`](https://strategicprojects.github.io/pixr/reference/get_pix_transaction_stats.md),
+  [`get_pix_transactions_by_municipality()`](https://strategicprojects.github.io/pixr/reference/get_pix_transactions_by_municipality.md),
+  [`get_pix_fraud_stats()`](https://strategicprojects.github.io/pixr/reference/get_pix_fraud_stats.md),
+  and
+  [`get_pix_cnae_stats()`](https://strategicprojects.github.io/pixr/reference/get_pix_cnae_stats.md)
+  now return only the requested month by default. The BCB API treats the
+  date parameter as a lower bound and returns the requested month and
+  every later one, so results used to mix several months. The new
+  argument `single_month` (default `TRUE`) adds the matching `AnoMes eq`
+  / `Data eq` filter; use `single_month = FALSE` to get the previous
+  behavior. A `filter` that already refers to `AnoMes` (or `Data`, for
+  keys) is left untouched.
+
+### Bug fixes
+
+- [`get_pix_keys_summary()`](https://strategicprojects.github.io/pixr/reference/get_pix_keys_summary.md),
+  [`get_pix_keys_by_type()`](https://strategicprojects.github.io/pixr/reference/get_pix_keys_by_type.md),
+  and
+  [`get_pix_summary()`](https://strategicprojects.github.io/pixr/reference/get_pix_summary.md)
+  no longer add up several months when the requested date is not the
+  most recent one.
+- [`get_pix_transaction_stats_multi()`](https://strategicprojects.github.io/pixr/reference/get_pix_transaction_stats_multi.md)
+  and
+  [`get_pix_fraud_stats_multi()`](https://strategicprojects.github.io/pixr/reference/get_pix_fraud_stats_multi.md)
+  no longer return duplicated rows for months covered by more than one
+  request.
+
+### New features
+
+- [`get_pix_keys()`](https://strategicprojects.github.io/pixr/reference/get_pix_keys.md)
+  accepts and documents the new `Segmento` column of the `ChavesPix`
+  endpoint (segment of the participant institution).
+
 ## pixr 0.1.1
 
 ### New features

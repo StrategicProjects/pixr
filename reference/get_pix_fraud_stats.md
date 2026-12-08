@@ -13,7 +13,8 @@ get_pix_fraud_stats(
   top = NULL,
   skip = NULL,
   orderby = NULL,
-  verbose = TRUE
+  verbose = TRUE,
+  single_month = TRUE
 )
 ```
 
@@ -50,6 +51,14 @@ get_pix_fraud_stats(
 
   Logical; if TRUE (default), prints progress messages.
 
+- single_month:
+
+  Logical; if TRUE (default), returns only the month given in
+  `database`. The API itself treats `database` as a lower bound and
+  returns that month and every later one; set to FALSE to get that whole
+  range in a single request. Ignored when `filter` already refers to
+  `AnoMes`.
+
 ## Value
 
 A [tibble::tibble](https://tibble.tidyverse.org/reference/tibble.html)
@@ -81,7 +90,7 @@ fraud <- get_pix_fraud_stats(database = "202509", top = 100)
 #> 
 #> ── Fetching PIX Fraud Statistics (MED) ──
 #> 
-#> ℹ URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/EstatisticasFraudesPix(Database=@Database)?$format=json&@Database='202509'&$top=100
-#> ✔ Retrieved 14 records
+#> ℹ URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/EstatisticasFraudesPix(Database=@Database)?$format=json&@Database='202509'&$filter=AnoMes%20eq%20202509&$top=100
+#> ✔ Retrieved 1 record
  # \dontrun{}
 ```

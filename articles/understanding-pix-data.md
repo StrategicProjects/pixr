@@ -80,14 +80,15 @@ cpf_keys <- get_pix_keys(
 
 #### Column Descriptions
 
-| Column            | Description                                           |
-|-------------------|-------------------------------------------------------|
-| `Data`            | Reference date (last day of month, YYYY-MM-DD format) |
-| `ISPB`            | 8-digit code identifying the financial institution    |
-| `Nome`            | Name of the PIX participant (financial institution)   |
-| `NaturezaUsuario` | User type: PF (Individual) or PJ (Legal Entity)       |
-| `TipoChave`       | Key type: CPF, CNPJ, Celular, e-mail, or Aleatória    |
-| `qtdChaves`       | Number of registered keys                             |
+| Column | Description |
+|----|----|
+| `Data` | Reference date (last day of month, YYYY-MM-DD format) |
+| `ISPB` | 8-digit code identifying the financial institution |
+| `Nome` | Name of the PIX participant (financial institution) |
+| `NaturezaUsuario` | User type: PF (Individual) or PJ (Legal Entity) |
+| `TipoChave` | Key type: CPF, CNPJ, Celular, e-mail, or Aleatória |
+| `qtdChaves` | Number of registered keys |
+| `Segmento` | Segment of the participant (e.g., Cooperativa de Crédito) |
 
 ### 2. Transactions by Municipality (TransacoesPixPorMunicipio)
 

@@ -27,15 +27,16 @@ with column names, types, and descriptions.
 
 ``` r
 pix_columns("keys")
-#> # A tibble: 6 × 3
-#>   column          type      description                                        
-#>   <chr>           <chr>     <chr>                                              
-#> 1 Data            character Reference date (YYYY-MM-DD, last day of month)     
-#> 2 ISPB            character 8-digit code identifying the financial institution 
-#> 3 Nome            character Name of the PIX participant (financial institution)
-#> 4 NaturezaUsuario character User type: PF (Individual) or PJ (Legal Entity)    
-#> 5 TipoChave       character Key type: CPF, CNPJ, Celular, e-mail, or Aleatória 
-#> 6 qtdChaves       numeric   Number of registered keys                          
+#> # A tibble: 7 × 3
+#>   column          type      description                                         
+#>   <chr>           <chr>     <chr>                                               
+#> 1 Data            character Reference date (YYYY-MM-DD, last day of month)      
+#> 2 ISPB            character 8-digit code identifying the financial institution  
+#> 3 Nome            character Name of the PIX participant (financial institution) 
+#> 4 NaturezaUsuario character User type: PF (Individual) or PJ (Legal Entity)     
+#> 5 TipoChave       character Key type: CPF, CNPJ, Celular, e-mail, or Aleatória  
+#> 6 qtdChaves       numeric   Number of registered keys                           
+#> 7 Segmento        character Segment of the participant (financial institution t…
 pix_columns("municipality")
 #> # A tibble: 19 × 3
 #>    column             type      description                                     

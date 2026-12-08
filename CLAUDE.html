@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="index.html">pixr</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -81,7 +81,8 @@
 </tr></tbody></table><ul><li>
 <strong>All data is monthly</strong> (DICT users series: one obs per month-end since 2020-11). No daily data in this API.</li>
 <li>
-<strong>Gotcha:</strong> on <code>CnaePorteRecebedor</code> and the municipality endpoint, <code>Database</code> selects the data <em>snapshot</em>, not the month — responses mix several <code>AnoMes</code>. Filter with <code>AnoMes eq YYYYMM</code> for a single month.</li>
+<strong>Gotcha (verified 2026-12-08):</strong> on all five parameterized endpoints the date parameter is a <strong>lower bound</strong> — the API returns that month and every later one (<code>ChavesPix</code> rows are dated on the month’s last day). Since 0.1.2 the <code>get_pix_*()</code> functions add <code>AnoMes eq</code> / <code>Data eq</code> by default (<code>single_month = TRUE</code>, <code>add_period_filter()</code> in <code>R/client.R</code>); a user filter that already names the period column is sent untouched. <code><a href="reference/pix_query.html">pix_query()</a></code>/<code><a href="reference/pix_url.html">pix_url()</a></code> stay raw.</li>
+<li>When diffing <code>$metadata</code>, compare the Property lists too, not only the endpoints: <code>ChavesPix</code> gained <code>Segmento</code> without any version change.</li>
 <li>To check for new endpoints, fetch the OData <code>$metadata</code> and diff EntityType/FunctionImport against <code><a href="reference/pix_endpoints.html">pix_endpoints()</a></code>.</li>
 </ul></div>
 <div class="section level2">
@@ -98,7 +99,7 @@
 <h2 id="dev-workflow">Dev workflow<a class="anchor" aria-label="anchor" href="#dev-workflow"></a></h2>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">roxygen2</span><span class="fu">::</span><span class="fu">roxygenise</span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">test</span><span class="op">(</span><span class="op">)</span>        <span class="co"># 87 offline tests; nothing hits the API</span></span>
+<span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">test</span><span class="op">(</span><span class="op">)</span>        <span class="co"># 105 offline tests; nothing hits the API</span></span>
 <span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">check</span><span class="op">(</span><span class="op">)</span>       <span class="co"># 0/0/0 expected</span></span>
 <span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">build</span><span class="op">(</span>path <span class="op">=</span> <span class="st">"."</span><span class="op">)</span>   <span class="co"># CRAN tarball</span></span>
 <span><span class="fu">devtools</span><span class="fu">:::</span><span class="fu">upload_cran</span><span class="op">(</span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">as.package</span><span class="op">(</span><span class="st">"."</span><span class="op">)</span>, <span class="st">"pixr_X.Y.Z.tar.gz"</span><span class="op">)</span></span></code></pre></div>

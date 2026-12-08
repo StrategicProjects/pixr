@@ -14,7 +14,8 @@ get_pix_transactions_by_municipality(
   top = NULL,
   skip = NULL,
   orderby = NULL,
-  verbose = TRUE
+  verbose = TRUE,
+  single_month = TRUE
 )
 ```
 
@@ -56,6 +57,14 @@ get_pix_transactions_by_municipality(
 - verbose:
 
   Logical; if TRUE (default), prints progress messages.
+
+- single_month:
+
+  Logical; if TRUE (default), returns only the month given in
+  `database`. The API itself treats `database` as a lower bound and
+  returns that month and every later one; set to FALSE to get that whole
+  range in a single request. Ignored when `filter` already refers to
+  `AnoMes`.
 
 ## Value
 
@@ -156,8 +165,8 @@ muni <- get_pix_transactions_by_municipality(database = "202512")
 #> 
 #> ── Fetching PIX Transactions by Municipality ──
 #> 
-#> ℹ URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/TransacoesPixPorMunicipio(DataBase=@DataBase)?$format=json&@DataBase='202512'
-#> ✔ Retrieved 72436 records
+#> ℹ URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/TransacoesPixPorMunicipio(DataBase=@DataBase)?$format=json&@DataBase='202512'&$filter=AnoMes%20eq%20202512
+#> ✔ Retrieved 5572 records
 
 # Filter by state
 maranhao <- get_pix_transactions_by_municipality(
@@ -169,7 +178,7 @@ maranhao <- get_pix_transactions_by_municipality(
 #> 
 #> ── Fetching PIX Transactions by Municipality ──
 #> 
-#> ℹ URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/TransacoesPixPorMunicipio(DataBase=@DataBase)?$format=json&@DataBase='202512'&$filter=Estado%20eq%20'MARANHÃO'&$orderby=Municipio%20desc&$top=10
+#> ℹ URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/TransacoesPixPorMunicipio(DataBase=@DataBase)?$format=json&@DataBase='202512'&$filter=(Estado%20eq%20'MARANHÃO')%20and%20AnoMes%20eq%20202512&$orderby=Municipio%20desc&$top=10
 #> ✔ Retrieved 10 records
 
 # Filter by region
@@ -180,8 +189,8 @@ nordeste <- get_pix_transactions_by_municipality(
 #> 
 #> ── Fetching PIX Transactions by Municipality ──
 #> 
-#> ℹ URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/TransacoesPixPorMunicipio(DataBase=@DataBase)?$format=json&@DataBase='202512'&$filter=Sigla_Regiao%20eq%20'NE'
-#> ✔ Retrieved 23322 records
+#> ℹ URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/TransacoesPixPorMunicipio(DataBase=@DataBase)?$format=json&@DataBase='202512'&$filter=(Sigla_Regiao%20eq%20'NE')%20and%20AnoMes%20eq%20202512
+#> ✔ Retrieved 1794 records
 
 # Order by value
 top_value <- get_pix_transactions_by_municipality(
@@ -192,6 +201,6 @@ top_value <- get_pix_transactions_by_municipality(
 #> 
 #> ── Fetching PIX Transactions by Municipality ──
 #> 
-#> ℹ URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/TransacoesPixPorMunicipio(DataBase=@DataBase)?$format=json&@DataBase='202512'&$orderby=VL_PagadorPF%20desc&$top=100
+#> ℹ URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/TransacoesPixPorMunicipio(DataBase=@DataBase)?$format=json&@DataBase='202512'&$filter=AnoMes%20eq%20202512&$orderby=VL_PagadorPF%20desc&$top=100
 #> ✔ Retrieved 100 records
 ```

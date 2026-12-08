@@ -11,7 +11,7 @@ region, age group, initiation method, and transaction nature."><meta property="o
 
     <a class="navbar-brand me-2" href="../index.html">pixr</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -61,7 +61,8 @@ region, age group, initiation method, and transaction nature.</p>
 <span>  top <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  skip <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  orderby <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  verbose <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span>  verbose <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  single_month <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -101,6 +102,14 @@ columns. See "Available Columns" section.</p></dd>
 
 <dt id="arg-verbose">verbose<a class="anchor" aria-label="anchor" href="#arg-verbose"></a></dt>
 <dd><p>Logical; if TRUE (default), prints progress messages.</p></dd>
+
+
+<dt id="arg-single-month">single_month<a class="anchor" aria-label="anchor" href="#arg-single-month"></a></dt>
+<dd><p>Logical; if TRUE (default), returns only the month
+given in <code>database</code>. The API itself treats <code>database</code> as a lower bound
+and returns that month and every later one; set to FALSE to get that
+whole range in a single request. Ignored when <code>filter</code> already refers
+to <code>AnoMes</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -183,8 +192,8 @@ data to retrieve. The data provides granular breakdowns of PIX transactions.</p>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── <span style="font-weight: bold;">Fetching PIX Transaction Statistics</span> ──</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/EstatisticasTransacoesPix(Database=@Database)?$format=json&amp;@Database='202509'</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Retrieved 217164 records</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/EstatisticasTransacoesPix(Database=@Database)?$format=json&amp;@Database='202509'&amp;$filter=AnoMes%20eq%20202509</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Retrieved 15386 records</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Filter by transaction nature</span></span></span>
 <span class="r-in"><span><span class="va">p2p</span> <span class="op">&lt;-</span> <span class="fu">get_pix_transaction_stats</span><span class="op">(</span></span></span>
@@ -194,8 +203,8 @@ data to retrieve. The data provides granular breakdowns of PIX transactions.</p>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── <span style="font-weight: bold;">Fetching PIX Transaction Statistics</span> ──</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/EstatisticasTransacoesPix(Database=@Database)?$format=json&amp;@Database='202509'&amp;$filter=NATUREZA%20eq%20'P2P'</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Retrieved 136560 records</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/EstatisticasTransacoesPix(Database=@Database)?$format=json&amp;@Database='202509'&amp;$filter=(NATUREZA%20eq%20'P2P')%20and%20AnoMes%20eq%20202509</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Retrieved 9993 records</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Filter by region and order by value</span></span></span>
 <span class="r-in"><span><span class="va">sudeste</span> <span class="op">&lt;-</span> <span class="fu">get_pix_transaction_stats</span><span class="op">(</span></span></span>
@@ -207,7 +216,7 @@ data to retrieve. The data provides granular breakdowns of PIX transactions.</p>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── <span style="font-weight: bold;">Fetching PIX Transaction Statistics</span> ──</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/EstatisticasTransacoesPix(Database=@Database)?$format=json&amp;@Database='202509'&amp;$filter=PAG_REGIAO%20eq%20'SUDESTE'&amp;$orderby=VALOR%20desc&amp;$top=100</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/EstatisticasTransacoesPix(Database=@Database)?$format=json&amp;@Database='202509'&amp;$filter=(PAG_REGIAO%20eq%20'SUDESTE')%20and%20AnoMes%20eq%20202509&amp;$orderby=VALOR%20desc&amp;$top=100</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Retrieved 100 records</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Multiple filters (use 'and')</span></span></span>
@@ -218,8 +227,8 @@ data to retrieve. The data provides granular breakdowns of PIX transactions.</p>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── <span style="font-weight: bold;">Fetching PIX Transaction Statistics</span> ──</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/EstatisticasTransacoesPix(Database=@Database)?$format=json&amp;@Database='202509'&amp;$filter=NATUREZA%20eq%20'P2P'%20and%20PAG_REGIAO%20eq%20'NORDESTE'</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Retrieved 24032 records</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/EstatisticasTransacoesPix(Database=@Database)?$format=json&amp;@Database='202509'&amp;$filter=(NATUREZA%20eq%20'P2P'%20and%20PAG_REGIAO%20eq%20'NORDESTE')%20and%20AnoMes%20eq%20202509</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Retrieved 1740 records</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

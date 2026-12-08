@@ -37,7 +37,7 @@ states <- get_pix_transactions_by_state(database = "202512")
 #> 
 #> ── Fetching PIX Transactions by Municipality ──
 #> 
-#> ℹ URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/TransacoesPixPorMunicipio(DataBase=@DataBase)?$format=json&@DataBase='202512'
-#> ✔ Retrieved 72436 records
-#> ✔ Aggregated data for 364 states
+#> ℹ URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/TransacoesPixPorMunicipio(DataBase=@DataBase)?$format=json&@DataBase='202512'&$filter=AnoMes%20eq%20202512
+#> ✔ Retrieved 5572 records
+#> ✔ Aggregated data for 28 states
 ```

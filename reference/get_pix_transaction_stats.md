@@ -14,7 +14,8 @@ get_pix_transaction_stats(
   top = NULL,
   skip = NULL,
   orderby = NULL,
-  verbose = TRUE
+  verbose = TRUE,
+  single_month = TRUE
 )
 ```
 
@@ -56,6 +57,14 @@ get_pix_transaction_stats(
 - verbose:
 
   Logical; if TRUE (default), prints progress messages.
+
+- single_month:
+
+  Logical; if TRUE (default), returns only the month given in
+  `database`. The API itself treats `database` as a lower bound and
+  returns that month and every later one; set to FALSE to get that whole
+  range in a single request. Ignored when `filter` already refers to
+  `AnoMes`.
 
 ## Value
 
@@ -153,8 +162,8 @@ stats <- get_pix_transaction_stats(database = "202509")
 #> 
 #> ── Fetching PIX Transaction Statistics ──
 #> 
-#> ℹ URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/EstatisticasTransacoesPix(Database=@Database)?$format=json&@Database='202509'
-#> ✔ Retrieved 217164 records
+#> ℹ URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/EstatisticasTransacoesPix(Database=@Database)?$format=json&@Database='202509'&$filter=AnoMes%20eq%20202509
+#> ✔ Retrieved 15386 records
 
 # Filter by transaction nature
 p2p <- get_pix_transaction_stats(
@@ -164,8 +173,8 @@ p2p <- get_pix_transaction_stats(
 #> 
 #> ── Fetching PIX Transaction Statistics ──
 #> 
-#> ℹ URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/EstatisticasTransacoesPix(Database=@Database)?$format=json&@Database='202509'&$filter=NATUREZA%20eq%20'P2P'
-#> ✔ Retrieved 136560 records
+#> ℹ URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/EstatisticasTransacoesPix(Database=@Database)?$format=json&@Database='202509'&$filter=(NATUREZA%20eq%20'P2P')%20and%20AnoMes%20eq%20202509
+#> ✔ Retrieved 9993 records
 
 # Filter by region and order by value
 sudeste <- get_pix_transaction_stats(
@@ -177,7 +186,7 @@ sudeste <- get_pix_transaction_stats(
 #> 
 #> ── Fetching PIX Transaction Statistics ──
 #> 
-#> ℹ URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/EstatisticasTransacoesPix(Database=@Database)?$format=json&@Database='202509'&$filter=PAG_REGIAO%20eq%20'SUDESTE'&$orderby=VALOR%20desc&$top=100
+#> ℹ URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/EstatisticasTransacoesPix(Database=@Database)?$format=json&@Database='202509'&$filter=(PAG_REGIAO%20eq%20'SUDESTE')%20and%20AnoMes%20eq%20202509&$orderby=VALOR%20desc&$top=100
 #> ✔ Retrieved 100 records
 
 # Multiple filters (use 'and')
@@ -188,6 +197,6 @@ filtered <- get_pix_transaction_stats(
 #> 
 #> ── Fetching PIX Transaction Statistics ──
 #> 
-#> ℹ URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/EstatisticasTransacoesPix(Database=@Database)?$format=json&@Database='202509'&$filter=NATUREZA%20eq%20'P2P'%20and%20PAG_REGIAO%20eq%20'NORDESTE'
-#> ✔ Retrieved 24032 records
+#> ℹ URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/EstatisticasTransacoesPix(Database=@Database)?$format=json&@Database='202509'&$filter=(NATUREZA%20eq%20'P2P'%20and%20PAG_REGIAO%20eq%20'NORDESTE')%20and%20AnoMes%20eq%20202509
+#> ✔ Retrieved 1740 records
 ```

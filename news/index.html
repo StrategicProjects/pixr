@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">pixr</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -41,6 +41,26 @@
       <small>Source: <a href="https://github.com/StrategicProjects/pixr/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.1.2" id="pixr-012">pixr 0.1.2<a class="anchor" aria-label="anchor" href="#pixr-012"></a></h2>
+<div class="section level3">
+<h3 id="behavior-change-0-1-2">Behavior change<a class="anchor" aria-label="anchor" href="#behavior-change-0-1-2"></a></h3>
+<ul><li>
+<code><a href="../reference/get_pix_keys.html">get_pix_keys()</a></code>, <code><a href="../reference/get_pix_transaction_stats.html">get_pix_transaction_stats()</a></code>, <code><a href="../reference/get_pix_transactions_by_municipality.html">get_pix_transactions_by_municipality()</a></code>, <code><a href="../reference/get_pix_fraud_stats.html">get_pix_fraud_stats()</a></code>, and <code><a href="../reference/get_pix_cnae_stats.html">get_pix_cnae_stats()</a></code> now return only the requested month by default. The BCB API treats the date parameter as a lower bound and returns the requested month and every later one, so results used to mix several months. The new argument <code>single_month</code> (default <code>TRUE</code>) adds the matching <code>AnoMes eq</code> / <code>Data eq</code> filter; use <code>single_month = FALSE</code> to get the previous behavior. A <code>filter</code> that already refers to <code>AnoMes</code> (or <code>Data</code>, for keys) is left untouched.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="bug-fixes-0-1-2">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-1-2"></a></h3>
+<ul><li>
+<code><a href="../reference/get_pix_keys_summary.html">get_pix_keys_summary()</a></code>, <code><a href="../reference/get_pix_keys_by_type.html">get_pix_keys_by_type()</a></code>, and <code><a href="../reference/get_pix_summary.html">get_pix_summary()</a></code> no longer add up several months when the requested date is not the most recent one.</li>
+<li>
+<code><a href="../reference/get_pix_transaction_stats_multi.html">get_pix_transaction_stats_multi()</a></code> and <code><a href="../reference/get_pix_fraud_stats_multi.html">get_pix_fraud_stats_multi()</a></code> no longer return duplicated rows for months covered by more than one request.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="new-features-0-1-2">New features<a class="anchor" aria-label="anchor" href="#new-features-0-1-2"></a></h3>
+<ul><li>
+<code><a href="../reference/get_pix_keys.html">get_pix_keys()</a></code> accepts and documents the new <code>Segmento</code> column of the <code>ChavesPix</code> endpoint (segment of the participant institution).</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.1" id="pixr-011">pixr 0.1.1<a class="anchor" aria-label="anchor" href="#pixr-011"></a></h2>
 <div class="section level3">

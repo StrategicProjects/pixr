@@ -31,12 +31,12 @@ users
 #> # A tibble: 6 x 4
 #>   DataGraficosPix qtdUsuariosPessoaFisica qtdUsuariosPessoaJuridica qtdUsuariosCadastrad...
 #>   <date>                            <dbl>                     <dbl>                  <dbl>
-#> 1 2026-09-30                    168245596                  18729138              186974734
-#> 2 2026-08-31                    167721822                  18557780              186279602
-#> 3 2026-07-31                    167141580                  18496255              185637835
-#> 4 2026-06-30                    166529238                  18338313              184867551
-#> 5 2026-05-31                    165981454                  18136372              184117826
-#> 6 2026-04-30                    165307979                  17911400              183219379
+#> 1 2026-11-30                    169317331                  19045501              188362832
+#> 2 2026-10-31                    168816010                  18969680              187785690
+#> 3 2026-09-30                    168245596                  18729138              186974734
+#> 4 2026-08-31                    167721822                  18557780              186279602
+#> 5 2026-07-31                    167141580                  18496255              185637835
+#> 6 2026-06-30                    166529238                  18338313              184867551
 ```
 
 The column `DataGraficosPix` is parsed as a `Date` (last day of each
@@ -54,12 +54,12 @@ users |>
 #> # A tibble: 6 x 3
 #>   DataGraficosPix     total monthly_growth
 #>   <date>              <dbl>          <dbl>
-#> 1 2026-04-30      183219379             NA
-#> 2 2026-05-31      184117826         898447
-#> 3 2026-06-30      184867551         749725
-#> 4 2026-07-31      185637835         770284
-#> 5 2026-08-31      186279602         641767
-#> 6 2026-09-30      186974734         695132
+#> 1 2026-06-30      184867551             NA
+#> 2 2026-07-31      185637835         770284
+#> 3 2026-08-31      186279602         641767
+#> 4 2026-09-30      186974734         695132
+#> 5 2026-10-31      187785690         810956
+#> 6 2026-11-30      188362832         577142
 ```
 
 Plotting the full series:
@@ -92,21 +92,26 @@ receiver is an individual microentrepreneur (MEI).
 pix_columns("cnae")
 ```
 
-### The `database` parameter selects a snapshot, not a month
+### The `database` parameter is a lower bound in the API
 
-As with
-[`get_pix_transactions_by_municipality()`](https://strategicprojects.github.io/pixr/reference/get_pix_transactions_by_municipality.md),
-the required `database` parameter selects the **data snapshot**, and the
-response can contain rows for several reference months (`AnoMes`). To
-analyze a single month, add an `AnoMes` filter:
+In the BCB API, the `Database` parameter is a **lower bound**: a raw
+request for `202506` returns that month and every later one. Since
+version 0.1.2, pixr returns only the requested month by default, by
+adding an `AnoMes eq 202506` filter for you. Use `single_month = FALSE`
+to get the whole range in one request:
 
 ``` r
 
-cnae <- get_pix_cnae_stats(
-  database = "202506",
-  filter = "AnoMes eq 202506"
-)
+# June 2025 only (default)
+cnae <- get_pix_cnae_stats(database = "202506")
+
+# June 2025 and every later month
+cnae_series <- get_pix_cnae_stats(database = "202506", single_month = FALSE)
 ```
+
+Your own `filter` is combined with the month restriction, so the
+examples below need no `AnoMes` clause. A `filter` that already refers
+to `AnoMes` is sent as written.
 
 ### Where do MEI receive PIX payments?
 
@@ -114,7 +119,7 @@ cnae <- get_pix_cnae_stats(
 
 mei <- get_pix_cnae_stats(
   database = "202506",
-  filter = "AnoMes eq 202506 and mei eq 'S'"
+  filter = "mei eq 'S'"
 )
 
 mei |>
@@ -142,7 +147,7 @@ mei |>
 
 get_pix_cnae_stats(
   database = "202506",
-  filter = "AnoMes eq 202506 and tipopessoa eq 'PJ'"
+  filter = "tipopessoa eq 'PJ'"
 ) |>
   group_by(porte) |>
   summarise(
@@ -173,13 +178,13 @@ method.
 # Only Pix Saque / Pix Troco (cash withdrawal) transactions
 saque <- get_pix_cnae_stats(
   database = "202506",
-  filter = "AnoMes eq 202506 and finalidade ne 'Pix'"
+  filter = "finalidade ne 'Pix'"
 )
 
 # Payments between accounts of the same person
 mesma_titularidade <- get_pix_cnae_stats(
   database = "202506",
-  filter = "AnoMes eq 202506 and mesmatit eq 'S'"
+  filter = "mesmatit eq 'S'"
 )
 ```
 

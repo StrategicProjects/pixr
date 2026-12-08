@@ -11,7 +11,7 @@ transaction purpose."><meta property="og:image" content="https://strategicprojec
 
     <a class="navbar-brand me-2" href="../index.html">pixr</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -61,7 +61,8 @@ transaction purpose.</p>
 <span>  top <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  skip <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  orderby <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  verbose <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span>  verbose <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  single_month <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -101,6 +102,14 @@ columns. See "Available Columns" section.</p></dd>
 
 <dt id="arg-verbose">verbose<a class="anchor" aria-label="anchor" href="#arg-verbose"></a></dt>
 <dd><p>Logical; if TRUE (default), prints progress messages.</p></dd>
+
+
+<dt id="arg-single-month">single_month<a class="anchor" aria-label="anchor" href="#arg-single-month"></a></dt>
+<dd><p>Logical; if TRUE (default), returns only the month
+given in <code>database</code>. The API itself treats <code>database</code> as a lower bound
+and returns that month and every later one; set to FALSE to get that
+whole range in a single request. Ignored when <code>filter</code> already refers
+to <code>AnoMes</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -175,8 +184,8 @@ companies, and whether the receiver is an individual microentrepreneur
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── <span style="font-weight: bold;">Fetching PIX Statistics by Receiver CNAE and Size</span> ──</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/CnaePorteRecebedor(Database=@Database)?$format=json&amp;@Database='202506'</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Retrieved 28320 records</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/CnaePorteRecebedor(Database=@Database)?$format=json&amp;@Database='202506'&amp;$filter=AnoMes%20eq%20202506</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Retrieved 1444 records</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Only MEI receivers, ordered by value</span></span></span>
 <span class="r-in"><span><span class="va">mei</span> <span class="op">&lt;-</span> <span class="fu">get_pix_cnae_stats</span><span class="op">(</span></span></span>
@@ -188,7 +197,7 @@ companies, and whether the receiver is an individual microentrepreneur
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── <span style="font-weight: bold;">Fetching PIX Statistics by Receiver CNAE and Size</span> ──</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/CnaePorteRecebedor(Database=@Database)?$format=json&amp;@Database='202506'&amp;$filter=mei%20eq%20'S'&amp;$orderby=vllanliq%20desc&amp;$top=100</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/CnaePorteRecebedor(Database=@Database)?$format=json&amp;@Database='202506'&amp;$filter=(mei%20eq%20'S')%20and%20AnoMes%20eq%20202506&amp;$orderby=vllanliq%20desc&amp;$top=100</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Retrieved 100 records</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>

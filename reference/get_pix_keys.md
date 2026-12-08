@@ -14,7 +14,8 @@ get_pix_keys(
   top = NULL,
   skip = NULL,
   orderby = NULL,
-  verbose = TRUE
+  verbose = TRUE,
+  single_month = TRUE
 )
 ```
 
@@ -23,8 +24,8 @@ get_pix_keys(
 - date:
 
   Character string in "YYYY-MM-DD" format specifying the reference date.
-  This parameter is **required**. The API returns data for the last day
-  of the specified month.
+  This parameter is **required**. Data is returned for the last day of
+  the month containing it.
 
 - filter:
 
@@ -58,6 +59,13 @@ get_pix_keys(
 
   Logical; if TRUE (default), prints progress messages.
 
+- single_month:
+
+  Logical; if TRUE (default), returns only the month containing `date`.
+  Set to FALSE to get that month and every later one in a single request
+  (the API's native behavior). Ignored when `filter` already refers to
+  `Data`.
+
 ## Value
 
 A [tibble::tibble](https://tibble.tidyverse.org/reference/tibble.html)
@@ -69,9 +77,11 @@ The BCB PIX API requires a `date` parameter specifying which date's data
 to retrieve. The data shows the number of PIX keys registered by each
 financial institution (participant).
 
-**Note:** The API returns data for the last day of the month containing
-the specified date. For example, `date = "2025-12-01"` returns data for
-`2025-12-31`.
+**Note:** The data is monthly and dated on the last day of each month.
+The API treats `date` as a lower bound and returns the month containing
+it and every later month. By default (`single_month = TRUE`) pixr keeps
+only the month containing `date`: for example, `date = "2025-12-01"`
+returns data for `2025-12-31`.
 
 ## Available Columns
 
@@ -99,6 +109,11 @@ the specified date. For example, `date = "2025-12-01"` returns data for
 
   Number of registered keys
 
+- Segmento:
+
+  Segment of the participant (e.g., Cooperativa de Crédito, Instituição
+  de Pagamento)
+
 ## Examples
 
 ``` r
@@ -108,8 +123,8 @@ keys <- get_pix_keys(date = "2025-12-01")
 #> 
 #> ── Fetching PIX Keys Stock Data ──
 #> 
-#> ℹ URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/ChavesPix(Data=@Data)?$format=json&@Data='2025-12-01'
-#> ✔ Retrieved 73429 records
+#> ℹ URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/ChavesPix(Data=@Data)?$format=json&@Data='2025-12-01'&$filter=Data%20eq%202025-12-31
+#> ✔ Retrieved 6250 records
 
 # Filter by key type and order by quantity
 cpf_keys <- get_pix_keys(
@@ -121,7 +136,7 @@ cpf_keys <- get_pix_keys(
 #> 
 #> ── Fetching PIX Keys Stock Data ──
 #> 
-#> ℹ URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/ChavesPix(Data=@Data)?$format=json&@Data='2025-12-01'&$filter=TipoChave%20eq%20'CPF'&$orderby=qtdChaves%20desc&$top=100
+#> ℹ URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/ChavesPix(Data=@Data)?$format=json&@Data='2025-12-01'&$filter=(TipoChave%20eq%20'CPF')%20and%20Data%20eq%202025-12-31&$orderby=qtdChaves%20desc&$top=100
 #> ✔ Retrieved 100 records
 
 # Filter by institution
@@ -132,6 +147,6 @@ bb_keys <- get_pix_keys(
 #> 
 #> ── Fetching PIX Keys Stock Data ──
 #> 
-#> ℹ URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/ChavesPix(Data=@Data)?$format=json&@Data='2025-12-01'&$filter=Nome%20eq%20'BANCO%20DO%20BRASIL%20S.A.'
+#> ℹ URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/ChavesPix(Data=@Data)?$format=json&@Data='2025-12-01'&$filter=(Nome%20eq%20'BANCO%20DO%20BRASIL%20S.A.')%20and%20Data%20eq%202025-12-31
 #> ! No data returned from API
 ```

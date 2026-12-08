@@ -11,7 +11,7 @@ participant and key type."><meta property="og:image" content="https://strategicp
 
     <a class="navbar-brand me-2" href="../index.html">pixr</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -61,7 +61,8 @@ participant and key type.</p>
 <span>  top <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  skip <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  orderby <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  verbose <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span>  verbose <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  single_month <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -71,8 +72,8 @@ participant and key type.</p>
 
 <dl><dt id="arg-date">date<a class="anchor" aria-label="anchor" href="#arg-date"></a></dt>
 <dd><p>Character string in "YYYY-MM-DD" format specifying the reference
-date. This parameter is <strong>required</strong>. The API returns data for the last
-day of the specified month.</p></dd>
+date. This parameter is <strong>required</strong>. Data is returned for the last day
+of the month containing it.</p></dd>
 
 
 <dt id="arg-filter">filter<a class="anchor" aria-label="anchor" href="#arg-filter"></a></dt>
@@ -103,6 +104,13 @@ columns. See "Available Columns" section.</p></dd>
 <dt id="arg-verbose">verbose<a class="anchor" aria-label="anchor" href="#arg-verbose"></a></dt>
 <dd><p>Logical; if TRUE (default), prints progress messages.</p></dd>
 
+
+<dt id="arg-single-month">single_month<a class="anchor" aria-label="anchor" href="#arg-single-month"></a></dt>
+<dd><p>Logical; if TRUE (default), returns only the month
+containing <code>date</code>. Set to FALSE to get that month and every later one in
+a single request (the API's native behavior). Ignored when <code>filter</code>
+already refers to <code>Data</code>.</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
@@ -113,9 +121,11 @@ columns. See "Available Columns" section.</p></dd>
     <p>The BCB PIX API requires a <code>date</code> parameter specifying which date's
 data to retrieve. The data shows the number of PIX keys registered by each
 financial institution (participant).</p>
-<p><strong>Note:</strong> The API returns data for the last day of the month containing
-the specified date. For example, <code>date = "2025-12-01"</code> returns data for
-<code>2025-12-31</code>.</p>
+<p><strong>Note:</strong> The data is monthly and dated on the last day of each month. The
+API treats <code>date</code> as a lower bound and returns the month containing it and
+every later month. By default (<code>single_month = TRUE</code>) pixr keeps only the
+month containing <code>date</code>: for example, <code>date = "2025-12-01"</code> returns data
+for <code>2025-12-31</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="available-columns">Available Columns<a class="anchor" aria-label="anchor" href="#available-columns"></a></h2>
@@ -139,6 +149,10 @@ the specified date. For example, <code>date = "2025-12-01"</code> returns data f
 <dt>qtdChaves</dt>
 <dd><p>Number of registered keys</p></dd>
 
+<dt>Segmento</dt>
+<dd><p>Segment of the participant (e.g., Cooperativa de
+Crédito, Instituição de Pagamento)</p></dd>
+
 
 </dl></div>
 
@@ -150,8 +164,8 @@ the specified date. For example, <code>date = "2025-12-01"</code> returns data f
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── <span style="font-weight: bold;">Fetching PIX Keys Stock Data</span> ──</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/ChavesPix(Data=@Data)?$format=json&amp;@Data='2025-12-01'</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Retrieved 73429 records</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/ChavesPix(Data=@Data)?$format=json&amp;@Data='2025-12-01'&amp;$filter=Data%20eq%202025-12-31</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Retrieved 6250 records</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Filter by key type and order by quantity</span></span></span>
 <span class="r-in"><span><span class="va">cpf_keys</span> <span class="op">&lt;-</span> <span class="fu">get_pix_keys</span><span class="op">(</span></span></span>
@@ -163,7 +177,7 @@ the specified date. For example, <code>date = "2025-12-01"</code> returns data f
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── <span style="font-weight: bold;">Fetching PIX Keys Stock Data</span> ──</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/ChavesPix(Data=@Data)?$format=json&amp;@Data='2025-12-01'&amp;$filter=TipoChave%20eq%20'CPF'&amp;$orderby=qtdChaves%20desc&amp;$top=100</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/ChavesPix(Data=@Data)?$format=json&amp;@Data='2025-12-01'&amp;$filter=(TipoChave%20eq%20'CPF')%20and%20Data%20eq%202025-12-31&amp;$orderby=qtdChaves%20desc&amp;$top=100</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> Retrieved 100 records</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Filter by institution</span></span></span>
@@ -174,7 +188,7 @@ the specified date. For example, <code>date = "2025-12-01"</code> returns data f
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> ── <span style="font-weight: bold;">Fetching PIX Keys Stock Data</span> ──</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/ChavesPix(Data=@Data)?$format=json&amp;@Data='2025-12-01'&amp;$filter=Nome%20eq%20'BANCO%20DO%20BRASIL%20S.A.'</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> URL: https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/ChavesPix(Data=@Data)?$format=json&amp;@Data='2025-12-01'&amp;$filter=(Nome%20eq%20'BANCO%20DO%20BRASIL%20S.A.')%20and%20Data%20eq%202025-12-31</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #BBBB00;">!</span> No data returned from API</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>

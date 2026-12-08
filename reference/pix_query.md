@@ -75,6 +75,13 @@ pix_query(
 A [tibble::tibble](https://tibble.tidyverse.org/reference/tibble.html)
 with the raw API response data.
 
+## Details
+
+The query is sent as is. The API treats the date parameter of each
+endpoint as a lower bound and returns the requested month and every
+later one; add a filter such as `"AnoMes eq 202509"` to get a single
+month. The `get_pix_*()` functions do this by default.
+
 ## Examples
 
 ``` r
