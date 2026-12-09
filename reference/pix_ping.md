@@ -38,29 +38,29 @@ results <- pix_ping()
 #> ── Testing BCB PIX API Endpoints ──
 #> 
 #> ℹ Testing ChavesPix...
-#> ✔ ChavesPix: "OK" (9.14s)
+#> ✔ ChavesPix: "OK" (0.21s)
 #> ℹ Testing TransacoesPixPorMunicipio...
-#> ✔ TransacoesPixPorMunicipio: "OK" (0.21s)
+#> ✔ TransacoesPixPorMunicipio: "OK" (13.66s)
 #> ℹ Testing EstatisticasTransacoesPix...
-#> ✔ EstatisticasTransacoesPix: "OK" (101.08s)
+#> ✖ EstatisticasTransacoesPix: Failed to perform HTTP request. Caused by error in `curl::curl_fetch_memory()`: ! Timeout was reached [olinda.bcb.gov.br]: Operation timed out after 120001 milliseconds with 0 bytes received (120.02s)
 #> ℹ Testing EstatisticasFraudesPix...
-#> ✔ EstatisticasFraudesPix: "OK" (0.73s)
+#> ✔ EstatisticasFraudesPix: "OK" (5.28s)
 #> ℹ Testing CnaePorteRecebedor...
-#> ✔ CnaePorteRecebedor: "OK" (6.87s)
+#> ✔ CnaePorteRecebedor: "OK" (0.71s)
 #> ℹ Testing PixUsuariosCadastradosDICT...
-#> ✔ PixUsuariosCadastradosDICT: "OK" (9.39s)
+#> ✔ PixUsuariosCadastradosDICT: "OK" (0.21s)
 #> ────────────────────────────────────────────────────────────────────────────────
-#> ℹ Total time: 127.43s
-#> ℹ Success: 6/6 endpoints
+#> ℹ Total time: 140.1s
+#> ℹ Success: 5/6 endpoints
 print(results)
 #> # A tibble: 6 × 3
-#>   endpoint                   status time_seconds
-#>   <chr>                      <chr>         <dbl>
-#> 1 ChavesPix                  OK            9.14 
-#> 2 TransacoesPixPorMunicipio  OK            0.214
-#> 3 EstatisticasTransacoesPix  OK          101.   
-#> 4 EstatisticasFraudesPix     OK            0.734
-#> 5 CnaePorteRecebedor         OK            6.87 
-#> 6 PixUsuariosCadastradosDICT OK            9.39 
+#>   endpoint                   status                                 time_seconds
+#>   <chr>                      <chr>                                         <dbl>
+#> 1 ChavesPix                  "OK"                                          0.209
+#> 2 TransacoesPixPorMunicipio  "OK"                                         13.7  
+#> 3 EstatisticasTransacoesPix  "Failed to perform HTTP request.\n\u0…      120.   
+#> 4 EstatisticasFraudesPix     "OK"                                          5.28 
+#> 5 CnaePorteRecebedor         "OK"                                          0.706
+#> 6 PixUsuariosCadastradosDICT "OK"                                          0.209
  # \dontrun{}
 ```

@@ -8,17 +8,20 @@ author metadata: `../alepe`.
 - **Repo:** <https://github.com/StrategicProjects/pixr> (public, branch
   `main`).
 - **CRAN:** 0.1.1 accepted 2026-10-28 (tag `v0.1.1` + GitHub release).
-  Release ritual: submit, record in `CRAN-SUBMISSION`; after acceptance
-  tag `vX.Y.Z` at the submitted SHA, delete `CRAN-SUBMISSION`, and
-  create a GitHub release from the NEWS.md entry. 0.1.0 predates this
-  ritual and has no tag/release.
+  **0.1.2 submitted 2026-12-08** (SHA `5854403`, maintainer email
+  confirmed, awaiting CRAN’s answer). On acceptance: tag `v0.1.2` at
+  that SHA, delete `CRAN-SUBMISSION`, GitHub release from NEWS.md, and
+  update this entry. Release ritual: submit, record in
+  `CRAN-SUBMISSION`; after acceptance tag `vX.Y.Z` at the submitted SHA,
+  delete `CRAN-SUBMISSION`, and create a GitHub release from the NEWS.md
+  entry. 0.1.0 predates this ritual and has no tag/release.
 - **Docs site:** <https://strategicprojects.github.io/pixr/> — GitHub
   Pages, deployed by `.github/workflows/pkgdown.yaml` to the `gh-pages`
   branch. `docs/` is NOT tracked on `main` (gitignored). The old
   `monitoramento.pe.gov.br/pixr` host never resolved; don’t reintroduce
   it.
 
-## Endpoints (6 since 0.1.1)
+## Endpoints (6 since 0.1.1; last checked against `$metadata` 2026-12-08, only `v1` exists)
 
 | Endpoint | Param | Function |
 |----|----|----|
